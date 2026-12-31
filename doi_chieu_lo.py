@@ -27,10 +27,9 @@ def second_new(weights):
     """Bản bạn viết lại: cùng kết quả với second_brute ở mọi lô, duyệt một lượt, không xếp, không sửa weights."""
     if len(weights) < 2:
         return None
-    # Khối lượng luôn >= 1 nên 0 nhỏ hơn mọi kiện
     first, second = 0, 0
     for value in weights:
-        if value >= first:  # kiện bằng kiện nặng nhất cũng đẩy first cũ xuống second
+        if value >= first:
             first, second = value, first
         elif value > second:
             second = value
@@ -44,7 +43,6 @@ def parse_weights(text):
         raise ValueError("Một lô có tối đa 30 kiện")
     weights = []
     for part in parts:
-        # Giới hạn độ dài để chuỗi số quá dài vẫn nhận đúng thông báo của đề
         valid = part.isascii() and part.isdigit() and len(part) <= 10
         if not valid or not 1 <= int(part) <= 1000:
             raise ValueError("Khối lượng phải là số nguyên từ 1 đến 1000: " + part)
@@ -62,17 +60,16 @@ def parse_number(text, low, high, name):
 
 def random_case(rng, max_size, max_value):
     """Sinh một lô: gọi rng.randint(0, max_size) lấy số kiện, rồi với mỗi kiện gọi rng.randint(1, max_value). Chỉ dùng rng được truyền vào."""
-    size = rng.randint(0, max_size)  # số kiện trước
+    size = rng.randint(0, max_size)
     return [rng.randint(1, max_value) for _ in range(size)]
 
 
 def compare(fast, brute, seed, rounds, max_size, max_value):
     """Tạo random.Random(seed), sinh rounds lô bằng random_case và so fast với brute trên BẢN SAO của từng lô. Trả (số lô sai, số thứ tự lô sai đầu tiên tính từ 1, lô sai đầu tiên); không lô nào sai thì (0, None, None)."""
-    rng = random.Random(seed)  # một bộ sinh cho mọi lô
+    rng = random.Random(seed)
     wrong, first_index, first_case = 0, None, None
     for index in range(1, rounds + 1):
         case = random_case(rng, max_size, max_value)
-        # Mỗi hàm nhận một bản sao riêng, lô gốc không bị sửa
         if fast(list(case)) != brute(list(case)):
             wrong += 1
             if first_index is None:
