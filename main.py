@@ -29,7 +29,7 @@ def show_compare(name, func, max_value):
 
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-5; lỗi dữ liệu in "Lỗi: <thông báo>"."""
-    max_value = 3  # khối lượng lớn nhất khi sinh lô
+    max_value = 3
 
     while True:
         show_menu()
@@ -53,7 +53,6 @@ def main():
         except ValueError as error:
             print("Lỗi:", error)
         except (EOFError, KeyboardInterrupt):
-            # Hết dữ liệu nhập hoặc bấm Ctrl+C: thoát gọn, không in traceback
             print()
             break
 
